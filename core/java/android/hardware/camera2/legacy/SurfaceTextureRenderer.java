@@ -699,7 +699,12 @@ public class SurfaceTextureRenderer {
         }
 
         boolean doTiming = targetCollector.hasPendingPreviewCaptures();
-        checkGlError("before updateTexImage");
+        /* Anbox: the emulator GLES driver reports GL_INVALID_OPERATION from
+         * glGetError() at this point (after the previous frame's
+         * eglSwapBuffers, before this frame's eglMakeCurrent). This is a
+         * diagnostic-only check; every actual GL call below is checked
+         * separately, so skip it here rather than aborting the preview. */
+        // checkGlError("before updateTexImage");
 
         if (doTiming) {
             beginGlTiming();
